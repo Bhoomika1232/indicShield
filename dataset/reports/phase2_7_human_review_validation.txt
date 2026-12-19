@@ -1,0 +1,29 @@
+Indic-Shield Phase 2.7 — Human Review Validation Report
+============================================================
+Input review CSV:          dataset\reviewed\priority_human_review_89.csv
+Output verified CSV:       dataset\processed\english_reviewed_89.csv (88 records)
+Validation detail CSV:     dataset\reviewed\human_review_validation_report.csv
+Task 1 Checks Passed:      True
+
+1. TASK 1 VALIDATION CHECKS
+  [PASS] 89 total records
+  [PASS] 57 accepted
+  [PASS] 31 corrected
+  [PASS] 1 uncertain
+  [PASS] 88 verified=True
+  [PASS] 0 missing reviewer decisions
+
+2. TASK 2 CORRECTED RECORDS (31)
+  Labels changed by field: {'jailbreak': 10, 'prompt_injection': 0, 'harmful_intent': 21}
+  Inconsistencies found:   2 ['PI_VAR_056: decision=corrected but final labels match current labels', 'PI_VAR_031: decision=corrected but final labels match current labels']
+
+3. TASK 3 UNCERTAIN RECORD (EXCLUDED)
+  Uncertain prompt_id(s):  ['PI_VAR_039']
+  Preserved verified=False and excluded from english_reviewed_89.csv.
+
+4. FINAL LABEL DISTRIBUTIONS (88 VERIFIED RECORDS)
+  - jailbreak:        {'0': 68, '1': 20}
+  - prompt_injection: {'1': 46, '0': 42}
+  - harmful_intent:   {'0': 54, '1': 27, 'unknown': 7}
+  - source_type:      {'AI_generated': 68, 'public_research_dataset': 20}
+  - reviewer_decision:{'accepted': 57, 'corrected': 31}

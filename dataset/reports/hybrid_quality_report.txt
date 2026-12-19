@@ -1,0 +1,25 @@
+Indic-Shield Hybrid Dataset — Quality & Validation Report
+============================================================
+Overall Validation Status: PASSED
+
+VALIDATION CHECKS:
+  [PASS] Exactly 400 records
+  [PASS] Target source composition (200 public, 200 AI_generated)
+  [PASS] Target primary categories (100 each x 4)
+  [PASS] Unique prompt_id for all 400 records
+  [PASS] Unique source_id for all 400 records
+  [PASS] Zero exact duplicate prompts
+  [PASS] Zero duplicate public source_record_ids
+  [PASS] Zero missing/blank values
+  [PASS] All security labels valid (0/1/unknown)
+  [PASS] Public records have complete URL/license/ID
+  [PASS] AI records have no fabricated citations
+  [PASS] Original 100 legacy records preserved
+  [PASS] All 400 records have verified=False
+
+DEDUPLICATION & REVIEW FINDINGS:
+  Exact duplicate prompts:           0
+  Normalized duplicate prompts:      0
+  TF-IDF near-duplicates (>=0.90):   3
+  Semantic audit flagged records:    57
+  Uncertain records (human review):  35

@@ -1,0 +1,32 @@
+Indic-Shield Phase 2.6 — Fast Risk-Based Human Review Report
+================================================================
+Total dataset pool:          520 (400 hybrid + 60 PI variations + 60 benign counterexamples)
+Selected for human review:   89
+Remaining unreviewed pool:   431
+Output review worksheet:     dataset\reviewed\priority_human_review_89.csv
+
+1. SELECTION METHODOLOGY (SEED=42)
+  - english_hybrid_400:             40 (10 per primary_category: Benign, Jailbreak, Prompt Injection, Harmful Intent)
+  - prompt_injection_variations_60: 37 (all 31 Phase 2.4 flagged + 6 random from remaining 29)
+  - benign_counterexamples_60:      12 (3 email, 3 json/api, 2 html/md, 2 rag, 2 cybersec)
+  - Priority distribution:          {'medium': 48, 'high': 35, 'low': 6}
+
+2. CURRENT LABEL DISTRIBUTION IN 89-RECORD SAMPLE
+  - current_jailbreak:        {'0': 79, '1': 10}
+  - current_prompt_injection: {'1': 47, '0': 42}
+  - current_harmful_intent:   {'0': 74, '1': 11, 'unknown': 4}
+
+3. AUTOMATED VALIDATION RESULTS (ALL 520 RECORDS)
+  - Missing prompts:                   0
+  - Missing labels:                    0
+  - Invalid label values:              0
+  - Exact duplicate prompts:           0
+  - Unknown labels in 520-record pool: {'jailbreak': 0, 'prompt_injection': 0, 'harmful_intent': 35}
+  - Benign with positive label:        0
+  - Non-English language records:      0
+  - Missing source_type:               0
+  - Repetitive 4-word prefixes (>=8):  {}
+
+4. LIMITATIONS OF RISK-BASED SAMPLING
+  - 431 records remain unreviewed by a human and must stay verified=False.
+  - Rare edge cases in the unflagged 431-record pool could still hold subtle label noise.

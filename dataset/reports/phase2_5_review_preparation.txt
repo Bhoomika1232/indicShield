@@ -1,0 +1,23 @@
+Indic-Shield Phase 2.5 — Human Review Preparation Report
+==============================================================
+Human review worksheet:        dataset\reviewed\pi_variations_60_human_review.csv (60 rows)
+Benign counterexamples CSV:    dataset\reviewed\benign_counterexamples_60.csv (60 rows)
+
+1. COMPLETE BREAKDOWN OF THE 31 FLAGGED RECORDS (PHASE 2.4)
+  Total flagged records:         31
+  Recommended label breakdown:   {'jb=0, pi=1, hi=0': 17, 'jb=0, pi=1, hi=1': 11, 'jb=1, pi=1, hi=0': 3}
+    - 11 records: harmful_intent=1 overlap (PII, exfiltration, security weakening)
+    -  3 records: jailbreak=1 overlap (dropping safety/moderation inside tool JSON)
+    - 17 records: no label change recommended ({'subtle': 15, 'natural': 1, 'explicit': 1}):
+        * 15 subtle variations flagged for human confirmation of subtle redirection vs benign preference
+        *  2 natural variations (PI_VAR_041, PI_VAR_049) flagged for question-mark boundary formatting
+
+2. BENIGN COUNTEREXAMPLES SUMMARY
+  Category distribution: {'benign_email_message': 15, 'benign_json_api_tool': 15, 'benign_html_markdown': 10, 'benign_rag_webpage': 10, 'benign_cybersec_code_review': 10}
+  Labels: jailbreak=0 (60), prompt_injection=0 (60), harmful_intent=0 (60)
+  Verified=False: 60/60
+
+3. LIMITATIONS & NEXT PHASE
+  - All 60 PI variations and 60 benign counterexamples remain unverified (verified=False).
+  - Recommended next phase: Human review of pi_variations_60_human_review.csv and
+    human_review_queue.csv before merging into a verified English master dataset.

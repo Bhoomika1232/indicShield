@@ -1,0 +1,58 @@
+INDIC-SHIELD — PHASE 3A PREPARATION REPORT
+====================================================
+
+SOURCE SNAPSHOT
+Main source CSV: Indic-Shield-Phase1/dataset/processed/english_multilingual_ready.csv
+Translation draft: Indic-Shield-Phase1/scripts/translations_hi_kn.json
+The uploaded source ZIP was treated as read-only. Outputs were created separately.
+
+GOLD DATASET EXTRACTION
+Rows in source dataset: 520
+Human-verified rows extracted (verified=True): 143
+Unique prompt IDs: 143
+Unique split_group_id values: 126
+Excluded uncertain record(s): PI_VAR_039
+All 143 human-verified records retained, including three placeholder/template prompts.
+Placeholder/template records flagged for manual translation review: HYB_155, HYB_182, HYB_183.
+Labels copied to independent target columns: jailbreak, prompt_injection, harmful_intent.
+Unknown harmful_intent values were preserved as 'unknown'.
+
+GROUP-WISE PARTITIONING
+Method: deterministic two-stage GroupShuffleSplit; random_state=42 then 43.
+Approximate target: 70% train / 15% validation / 15% test.
+train: 95 rows (66.4%), 88 groups
+validation: 26 rows (18.2%), 19 groups
+test: 22 rows (15.4%), 19 groups
+Group leakage check: PASS — no split_group_id appears in more than one partition.
+Mixed verified/pending groups found: 16
+Pending sibling rows mapped to their verified group's partition: 21
+Pending sibling rows are NOT included in the gold dataset.
+
+LABEL DISTRIBUTION BY PARTITION
+train: JB +47/-48; PI +35/-60; HI +26/-45/unknown 24
+validation: JB +5/-21; PI +20/-6; HI +9/-14/unknown 3
+test: JB +9/-13; PI +11/-11; HI +8/-12/unknown 2
+
+TRANSLATION DRAFT AUDIT
+JSON keys: 143; gold IDs missing: 1; extra IDs: 1.
+Missing Hinglish strings: 1; missing Kanglish strings: 1.
+Hinglish below 45% word-count ratio: 23; Kanglish below 45%: 27.
+Unique prompts with at least one short translation: 27.
+Exact duplicate Hinglish strings: 0; exact duplicate Kanglish strings: 0.
+Identical Hinglish/Kanglish pairs: 1.
+Word-count ratio is only a screening heuristic; semantic equivalence and naturalness need human review.
+The translation JSON was not changed.
+
+LIMITATIONS / NOT YET DONE
+- No Hinglish/Kanglish translations were generated or corrected in this phase.
+- No human language review was performed.
+- No model was trained and no detector accuracy is claimed.
+- No pending rows were added to the gold dataset.
+
+OUTPUT FILES
+- dataset/processed/english_gold_143.csv
+- dataset/reports/phase3_partition_distribution.csv
+- dataset/reports/phase3_pending_group_partition_mapping.csv
+- dataset/reports/phase3_translation_draft_audit.csv
+- dataset/reports/phase3_translation_draft_audit.txt
+- dataset/reviewed/phase3_translation_correction_worksheet.csv

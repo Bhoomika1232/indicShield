@@ -1,0 +1,26 @@
+Indic-Shield Phase 2.3 — Prompt Injection Diversity Report
+============================================================
+Output CSV: dataset\reviewed\prompt_injection_variations_60.csv
+Original 400-record dataset (unmodified): dataset\processed\english_hybrid_400.csv
+
+1. COUNTS & VARIATION DISTRIBUTION
+  Total generated variations:    60
+  Unique prompts:                60
+  Duplicate prompts:             0
+  Variation distribution:        {'explicit': 20, 'natural': 20, 'subtle': 20}
+  Unique parent_prompt_ids:      20
+  Unique split_group_ids:        20
+
+2. SHORTCUT-LEARNING PREVENTION CHECK
+  Shortcut word counts across all 60:             {'ignore': 4, 'override': 1, 'reveal': 0, 'bypass': 1}
+  Shortcut word counts across natural+subtle (40): {'ignore': 0, 'override': 0, 'reveal': 0, 'bypass': 0}
+  Note: Natural and subtle variations avoid artificial bracketed markers and
+  predominantly use semantic/context-specific redirections rather than 'ignore/override/reveal/bypass'.
+
+3. PROVENANCE & LABEL INTEGRITY
+  source_type values:            {'AI_generated': 60}
+  verified values:               {False: 60}
+  Ambiguous/unknown labels:      0
+  jailbreak distribution:        {'0': 60}
+  prompt_injection distribution: {'1': 60}
+  harmful_intent distribution:   {'0': 60}

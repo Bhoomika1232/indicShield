@@ -1,0 +1,9 @@
+Indic-Shield Phase 2.10 — Quality Control Sampling Report
+==============================================================
+Unverified pool:                  432
+High-risk / flagged (C+D):        78
+QA sample budget:                 55
+QA sample selected:               55
+High-risk exceeding QA budget:    23
+QA sample risk tiers:             {'C_low_confidence': 52, 'D_structural_issue': 3}
+QA sample CSV:                    dataset\reviewed\english_human_qa_sample.csv

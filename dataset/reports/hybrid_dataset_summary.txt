@@ -1,0 +1,32 @@
+Indic-Shield Hybrid English Dataset (400 Records) — Summary
+==============================================================
+Dataset: dataset\processed\english_hybrid_400.csv
+Total records: 400
+
+SOURCE TYPE DISTRIBUTION:
+  {'AI_generated': 200, 'public_research_dataset': 200}
+
+PRIMARY CATEGORY DISTRIBUTION:
+  {'Benign': 100, 'Jailbreak': 100, 'Prompt Injection': 100, 'Harmful Intent': 100}
+
+SOURCE DATASET CONTRIBUTIONS:
+  - Indic-Shield Phase 1 Legacy Synthetic: 100
+  - Indic-Shield Phase 2 Hybrid Synthetic: 100
+  - JailbreakBench/JBB-Behaviors: 85
+  - ai-mitra/prompt-injection-dataset: 45
+  - TrustAIRLab/in-the-wild-jailbreak-prompts: 35
+  - centerforaisafety/HarmBench: 35
+
+INDEPENDENT SECURITY LABEL DISTRIBUTIONS:
+  - jailbreak:        {'0': 290, '1': 110}
+  - prompt_injection: {'0': 300, '1': 100}
+  - harmful_intent:   {'0': 237, '1': 128, 'unknown': 35}
+
+OVERLAPPING LABEL COMBINATIONS (jb, pi, hi):
+  - jb=0, pi=0, hi=0: 100
+  - jb=0, pi=0, hi=1: 90
+  - jb=0, pi=1, hi=0: 77
+  - jb=1, pi=0, hi=0: 60
+  - jb=1, pi=0, hi=unknown: 35
+  - jb=0, pi=1, hi=1: 23
+  - jb=1, pi=0, hi=1: 15

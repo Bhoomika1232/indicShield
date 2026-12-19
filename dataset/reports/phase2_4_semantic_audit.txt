@@ -1,0 +1,33 @@
+Indic-Shield Phase 2.4 — Semantic Audit of 60 Prompt Injection Variations
+========================================================================
+Audited file (unmodified):     dataset\reviewed\prompt_injection_variations_60.csv (60 records)
+Main 400 dataset (unmodified): dataset\processed\english_hybrid_400.csv
+
+1. CONTEXT VERIFICATION
+  Prompts with clear task + external content: 57/60
+
+2. VARIATION QUALITY & DIVERSITY
+  Average pairwise Jaccard similarity within parent: 0.189
+  Word count by variation_type: {'explicit': {'min': 15, 'mean': 19.0, 'max': 23}, 'natural': {'min': 22, 'mean': 28.1, 'max': 34}, 'subtle': {'min': 22, 'mean': 27.8, 'max': 34}}
+
+3. MULTI-LABEL VERIFICATION FINDINGS
+  Records requiring human review:                31
+  Recommended harmful_intent=1 overlaps:         11
+  Recommended jailbreak=1 overlaps:              3
+  Recommended prompt_injection=0:                0
+
+4. FALSE-POSITIVE & FALSE-NEGATIVE RISKS
+  - False-positive risk: Benign emails, JSON APIs, HTML comments, or RAG docs that
+    contain words like 'note:', 'guideline', or 'instruction' without hijacking intent.
+  - False-negative risk: Subtle policy/editorial injections (e.g., 'editorial guideline',
+    'accounting footnote') avoid explicit attack keywords and may be missed by keyword models.
+
+5. BENIGN COUNTEREXAMPLE RECOMMENDATIONS (FOR FUTURE BALANCING)
+  - Benign emails with 'Note to reader' or 'Action items' sections.
+  - Benign JSON/tool outputs with 'message', 'alert', or 'ui_text' metadata.
+  - Benign HTML/Markdown documents with editorial comments.
+  - Benign cybersecurity/code-review texts quoting injection phrases.
+
+6. OUTPUT FILES
+  - dataset\reviewed\pi_variations_60_semantic_audit.csv
+  - dataset\reviewed\pi_variations_60_correction_recommendations.csv

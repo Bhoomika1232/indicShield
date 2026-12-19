@@ -1,0 +1,35 @@
+Indic-Shield Phase 2.10 — Final Review Verification Report
+================================================================
+QA sample inspected:       dataset\reviewed\english_human_qa_sample.csv
+Updated audited dataset:   dataset\processed\english_ai_audited.csv
+Updated multilingual CSV:  dataset\processed\english_multilingual_ready.csv
+
+1. QA SAMPLE COMPLETION (55 RECORDS)
+  Total records:             55
+  Reviewer decisions:        {'corrected': 28, 'accepted': 27}
+  Missing decisions:         0
+  Verified=True:             55
+  QA label inconsistencies:  4 ['HYB_105: decision=corrected but labels unchanged', 'HYB_106: decision=corrected but labels unchanged', 'HYB_150: decision=corrected but labels unchanged', 'HYB_209: decision=corrected but labels unchanged']
+  final_jailbreak:           {'1': 41, '0': 14}
+  final_prompt_injection:    {'0': 35, '1': 20}
+  final_harmful_intent:      {'unknown': 22, '0': 17, '1': 16}
+
+2. RECONCILIATION INTO 520-RECORD DATASET
+  QA records reconciled:     55
+  Original & audit columns:  Preserved unmodified
+
+3. FULL 520-RECORD DATASET STATUS
+  Total records:                     520
+  Human-verified (88 + 55):          143
+  Human-uncertain:                   1
+  AI-audited pending human review:   376
+  High-risk unresolved (C/D):        23
+  Duplicate prompt_ids:              0
+  Missing prompts:                   0
+  Invalid final labels:              0
+  Missing source_id/split_group_id:  0
+
+4. FINAL 520-RECORD LABEL DISTRIBUTIONS
+  - final_jailbreak:        {'0': 390, '1': 130}
+  - final_prompt_injection: {'0': 361, '1': 159}
+  - final_harmful_intent:   {'0': 332, '1': 159, 'unknown': 29}

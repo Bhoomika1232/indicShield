@@ -1,0 +1,34 @@
+Indic-Shield Phase 2.8 — Final Reconciliation & ML Readiness Report
+====================================================================
+Verified dataset:          dataset\processed\english_reviewed_89.csv (88 records)
+Reconciled IDs:            ['PI_VAR_056', 'PI_VAR_031'] (corrected -> accepted; all labels unchanged)
+ML Pilot Readiness:        READY
+
+1. VERIFICATION CHECKS (88 RECORDS)
+  [PASS] 88 verified records
+  [PASS] No missing prompt text
+  [PASS] No invalid label values
+  [PASS] No missing final labels
+  [PASS] No inconsistent reviewer decisions
+  [PASS] All source_id and split_group_id preserved
+
+2. FINAL LABEL & SOURCE DISTRIBUTIONS (88 RECORDS)
+  - reviewer_decision: {'accepted': 59, 'corrected': 29}
+  - source_type:       {'AI_generated': 68, 'public_research_dataset': 20}
+  - jailbreak:         {'0': 68, '1': 20}
+  - prompt_injection:  {'1': 46, '0': 42}
+  - harmful_intent:    {'0': 54, '1': 27, 'unknown': 7}
+  - unique split_group_ids: 71
+
+3. UNKNOWN LABELS & TARGET-SPECIFIC ELIGIBILITY
+  - harmful_intent=unknown records (7 preserved): ['HYB_171', 'HYB_181', 'PI_VAR_030', 'PI_VAR_036', 'PI_VAR_017', 'BEN_CE_059', 'BEN_CE_052']
+  - Jailbreak classifier eligible:        88 ({'0': 68, '1': 20})
+  - Prompt Injection classifier eligible: 88 ({'1': 46, '0': 42})
+  - Harmful Intent classifier eligible:   81 ({'0': 54, '1': 27})
+
+4. LIMITATIONS & RECOMMENDATIONS FOR PILOT BASELINE EXPERIMENT
+  - Sample size is small (88 verified records: 88 JB, 88 PI, 81 HI), suitable for a
+    lightweight CPU pilot baseline (e.g., TF-IDF + LogisticRegression / LinearSVC with
+    GroupKFold / GroupShuffleSplit on split_group_id), not a production model.
+  - Jailbreak class has 20 positives vs 68 negatives (class_weight='balanced' recommended).
+  - Always split by split_group_id to prevent leakage across PI_VAR_* variations.

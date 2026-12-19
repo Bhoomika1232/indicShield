@@ -1,0 +1,23 @@
+Indic-Shield Phase 2.2 — Prompt Quality & Human Review Report
+================================================================
+Original 400-record dataset (unmodified): dataset\processed\english_hybrid_400.csv
+
+1. TASK 1: 35 UNCERTAIN HARMFUL-INTENT RECORDS
+  Total reviewed:               35
+  Suggested harmful_intent:     {'0': 27, '1': 4, 'unknown': 4}
+  Output CSV:                   dataset\reviewed\harmful_intent_label_recommendations.csv
+
+2. TASK 2: 22 PROMPT-INJECTION CONTEXT IMPROVEMENTS
+  Total inspected:              22
+  Assessment breakdown:         {'improvement_proposed': 20, 'genuine_embedded_attack': 2}
+  Output CSV:                   dataset\reviewed\prompt_injection_improvements.csv
+
+3. TASK 3: 3 NEAR-DUPLICATE PAIRS
+  Total pairs reviewed:         3
+  Decision for all 3 pairs:     Retain both; group under shared source_id
+  Output CSV:                   dataset\reviewed\final_duplicate_decisions.csv
+
+4. VERIFICATION & INTEGRITY
+  - Original english_hybrid_400.csv was NOT modified.
+  - Zero records were deleted.
+  - All records remain verified=False pending human annotation.

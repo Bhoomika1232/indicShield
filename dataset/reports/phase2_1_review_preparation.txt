@@ -1,0 +1,30 @@
+Indic-Shield Phase 2.1 — Manual Review Preparation Report
+==============================================================
+Main dataset (unmodified):   dataset\processed\english_hybrid_400.csv (400 records)
+Verified=False count:        400
+
+1. HUMAN REVIEW QUEUE SUMMARY
+  Total flagged records:                 57
+  Group A (harmful_intent=unknown):      35
+  Group B (prompt_injection=1 context):  22
+  Queue CSV: dataset\reviewed\human_review_queue.csv
+
+2. NEAR-DUPLICATE PAIRS (TF-IDF >= 0.90)
+  Total pairs identified:                3
+  Review CSV: dataset\reviewed\near_duplicate_review.csv
+
+3. SOURCE PROVENANCE VERIFICATION
+  Public datasets verified:              4 (total 200 records)
+  Note: ai-mitra/prompt-injection-dataset declares MIT in HF cardData without a separate LICENSE file.
+  Provenance CSV: dataset\reviewed\source_provenance_review.csv
+
+4. POTENTIAL ANNOTATION ISSUES
+  - 35 TrustAIRLab jailbreaks have harmful_intent=unknown and require human classification (0 vs 1).
+  - 22 prompt_injection=1 records (mostly ai-mitra tool_chain/stored templates) lack explicit
+    container keywords in our regex and need human confirmation of external-content injection.
+  - 3 near-duplicate pairs should share source_id grouping before any future train/test split.
+
+5. RECOMMENDED NEXT STEPS
+  1. Review docs/human_annotation_protocol.md.
+  2. Import dataset/reviewed/human_review_queue.csv into Label Studio and resolve all 57 records.
+  3. Update verified=True only for human-reviewed records in a new reviewed dataset file.

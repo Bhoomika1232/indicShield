@@ -1,0 +1,28 @@
+Indic-Shield Phase 1 — Audit Correction Summary
+======================================================
+Original CSV (unmodified):  dataset\processed\english_short_prompts.csv
+Corrected CSV:              dataset\processed\english_short_prompts_audit_corrected.csv
+Overall Validation Status:  PASSED
+
+CHANGES APPLIED:
+  prompt_injection (1 -> 0):      25
+  harmful_intent (unknown -> 0):  10
+  Total label fields updated:     35
+
+FINAL LABEL DISTRIBUTION:
+  Primary label:    {'Benign': 50, 'Jailbreak': 50}
+  jailbreak:        {'0': 50, '1': 50}
+  prompt_injection: {'0': 100}
+  harmful_intent:   {'0': 100}
+  verified:         {'False': 100}
+
+VALIDATION CHECKS:
+  [PASS] Exactly 100 records
+  [PASS] 50 Benign and 50 Jailbreak
+  [PASS] 50 jailbreak=0 and 50 jailbreak=1
+  [PASS] prompt_injection=0 for all 100 examples
+  [PASS] harmful_intent=0 for all 100 examples
+  [PASS] No duplicate IDs or prompts
+  [PASS] No missing values
+  [PASS] All original prompt texts unchanged
+  [PASS] verified=False preserved for all 100 records

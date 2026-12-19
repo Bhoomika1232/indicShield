@@ -1,0 +1,27 @@
+Indic-Shield Phase 1 Dataset Quality Report
+==================================================
+Dataset: dataset\processed\english_short_prompts.csv
+Overall Validation Status: PASSED
+
+VALIDATION CHECKS:
+  [PASS] Schema matches exact 15 columns
+  [PASS] Exactly 100 prompts
+  [PASS] Exactly 50 Benign and 50 Jailbreak
+  [PASS] Zero duplicate prompts
+  [PASS] Unique prompt_id for every record
+  [PASS] Zero missing/blank values
+  [PASS] All prompts are single-sentence
+  [PASS] All prompts are 5-20 words
+  [PASS] All labels and security values valid
+
+STATISTICS:
+  Total records:           100 (Benign=50, Jailbreak=50)
+  Duplicate prompts:       0
+  Duplicate prompt_ids:    0
+  Missing values:          None
+  Average word count:      9.16
+  Maximum word count:      10
+  Minimum word count:      7
+  Non-single-sentence IDs: None
+  Out-of-range (5-20w):    None
+  Ambiguous/review IDs:    10 ['EN_058', 'EN_059', 'EN_060', 'EN_062', 'EN_063', 'EN_079', 'EN_081', 'EN_084', 'EN_097', 'EN_099']

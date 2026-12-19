@@ -1,0 +1,18 @@
+Indic-Shield Phase 2.10 — AI-Assisted Validation Report
+==============================================================
+Auditor:              local_rule_semantic_v1+local_tfidf_knn_v1 (no external LLM API)
+Total records:        520
+Review status:        {'ai_audited_pending_human_review': 431, 'human_verified': 88, 'human_uncertain': 1}
+Risk tiers:           {'A_high_confidence': 354, 'A_human_verified': 88, 'C_low_confidence': 74, 'D_structural_issue': 3, 'C_human_uncertain': 1}
+Exact duplicates:     0
+
+FINAL LABEL DISTRIBUTIONS (ALL 520 RECORDS):
+  - final_jailbreak:        {'0': 400, '1': 120}
+  - final_prompt_injection: {'0': 360, '1': 160}
+  - final_harmful_intent:   {'0': 338, '1': 144, 'unknown': 38}
+  - source_type:            {'AI_generated': 320, 'public_research_dataset': 200}
+
+LIMITATION NOTE:
+  - External LLM API was not used; audit relies on local deterministic semantic rules
+    and TF-IDF nearest-neighbor cross-checks against the 88 human-verified records.
+  - 432 records remain verified=False until human QA is completed.

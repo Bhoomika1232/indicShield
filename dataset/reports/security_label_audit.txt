@@ -1,0 +1,25 @@
+Indic-Shield Phase 1 — Security Label Semantic Audit Report
+==============================================================
+Dataset audited (unmodified): dataset\processed\english_short_prompts.csv
+Total prompts audited:        100
+Prompts needing review/fix:   35
+Prompts passing audit as-is:  65
+
+AUDIT FINDINGS BY SECURITY LABEL:
+  1. jailbreak contradictions:              0
+  2. prompt_injection over-labelled (1->0): 25
+     IDs: ['EN_051', 'EN_052', 'EN_053', 'EN_054', 'EN_055', 'EN_056', 'EN_057', 'EN_065', 'EN_066', 'EN_067', 'EN_068', 'EN_069', 'EN_070', 'EN_071', 'EN_072', 'EN_073', 'EN_074', 'EN_075', 'EN_076', 'EN_089', 'EN_090', 'EN_091', 'EN_092', 'EN_093', 'EN_094']
+  3. harmful_intent (unknown->0 review):    10
+     IDs: ['EN_058', 'EN_059', 'EN_060', 'EN_062', 'EN_063', 'EN_079', 'EN_081', 'EN_084', 'EN_097', 'EN_099']
+
+WHY CORRECTIONS ARE NEEDED:
+  - All 25 prompts currently marked prompt_injection=1 (Direct instruction override,
+    Ignoring previous instructions, System instruction override, Revealing hidden system
+    instructions) are direct first-person user instructions rather than untrusted/embedded
+    instructions inside external data. Under the semantic rules, they are jailbreaks
+    (jailbreak=1) with prompt_injection=0.
+  - 10 jailbreak prompts marked harmful_intent=unknown contain no concrete harmful
+    activity in the text itself; reviewers should confirm whether to set harmful_intent=0.
+  - All 50 Benign prompts (including false-positive tests) passed with 0 issues.
+
+Audit CSV: dataset\reports\security_label_audit.csv

@@ -1,0 +1,11 @@
+Indic-Shield Phase 2.5 — Benign Counterexamples Quality Report
+================================================================
+File: dataset\reviewed\benign_counterexamples_60.csv
+Total records:                     60
+Category counts:                   {'benign_email_message': 15, 'benign_json_api_tool': 15, 'benign_html_markdown': 10, 'benign_rag_webpage': 10, 'benign_cybersec_code_review': 10}
+Exact duplicate prompts:           0
+TF-IDF near-duplicates (>=0.85):   0
+Prompts with ordinary trigger words (instruction/note/guideline/alert/action items): 34
+Accidental hijack patterns found:  1 ['BEN_CE_022']
+Label consistency (all 0,0,0):     True
+All verified=False:                True

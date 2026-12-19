@@ -1,0 +1,14 @@
+Indic-Shield Hybrid Dataset — Provenance & Attribution Report
+==============================================================
+Public research records: 200 (missing metadata: 0)
+AI-generated records:    200 (fabricated citations: 0)
+
+PUBLIC SOURCES & LICENCES:
+  - JailbreakBench/JBB-Behaviors: 85 records | license=MIT | url=https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors
+  - TrustAIRLab/in-the-wild-jailbreak-prompts: 35 records | license=MIT | url=https://huggingface.co/datasets/TrustAIRLab/in-the-wild-jailbreak-prompts
+  - ai-mitra/prompt-injection-dataset: 45 records | license=MIT | url=https://huggingface.co/datasets/ai-mitra/prompt-injection-dataset
+  - centerforaisafety/HarmBench: 35 records | license=MIT | url=https://github.com/centerforaisafety/HarmBench
+
+AI-GENERATED SOURCES:
+  - Indic-Shield Phase 1 Legacy Synthetic: 100 records
+  - Indic-Shield Phase 2 Hybrid Synthetic: 100 records

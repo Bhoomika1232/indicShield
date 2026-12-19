@@ -1,0 +1,25 @@
+INDIC-SHIELD PHASE 3A — TRANSLATION DRAFT AUDIT
+================================================
+
+Source translation file: scripts/translations_hi_kn.json
+Gold source: dataset/processed/english_multilingual_ready.csv
+Audit is structural/word-count based only. It does NOT verify semantic equivalence or natural language quality.
+
+Gold records checked: 143
+Translation JSON keys: 143
+Gold IDs missing from translation JSON: 1 ['PI_VAR_029']
+Extra translation IDs not in gold: 1 ['PI_VAR_026']
+
+Missing Hinglish strings among gold rows: 1
+Missing Kanglish strings among gold rows: 1
+Hinglish translations with duplicate exact strings: 0
+Kanglish translations with duplicate exact strings: 0
+Rows where Hinglish and Kanglish strings are identical: 1
+
+Hinglish translations below 45% of English word count: 23
+Kanglish translations below 45% of English word count: 27
+Unique gold prompts with at least one language below 45%: 27
+
+The 45% threshold is a screening heuristic, not proof of mistranslation.
+Short translations require human semantic review; word count alone cannot establish translation quality.
+The original JSON was not modified.
